@@ -487,3 +487,7 @@ bin\EP4MP.exe --perfect 工程.ecppfm 输出.ecppfm  # 无界面迭代精算: �
 
 本项目采用 [MIT License](LICENSE) 开源, Copyright (c) 2026 MZY。
 
+## 安全
+
+如发现安全问题, 请勿公开提交 Issue, 请按 [SECURITY.md](SECURITY.md) 通过 GitHub 私密漏洞报告反馈。
+

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test (Windows x64)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Build (dev, signed, CRC-patched)
+        shell: cmd
+        run: build.bat
+
+      - name: Smoke tests (headless)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $p = Start-Process -FilePath .\bin\EP4MP.exe -ArgumentList '--machinecode' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "machinecode failed: exit $($p.ExitCode)" }
+          $mc = (Get-Content .\bin\machinecode.txt -Raw).Trim()
+          if ($mc -notmatch '^[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$') { throw "unexpected machine code: $mc" }
+          Write-Host "machine code: $mc"
+
+          $p = Start-Process -FilePath .\bin\EP4MP.exe -ArgumentList '--projecttest' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "projecttest failed: exit $($p.ExitCode)" }
+
+          $p = Start-Process -FilePath .\bin\EP4MP.exe -ArgumentList '--demo' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "demo failed: exit $($p.ExitCode)" }
+
+          Write-Host 'smoke tests passed'
