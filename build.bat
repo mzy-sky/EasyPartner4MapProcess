@@ -133,7 +133,7 @@ if "%SIGN_OK%"=="1" (
 if "%SIGN_OK%"=="0" (
     echo [WARN] Code signing FAILED - the exes are UNSIGNED and may be flagged by antivirus.
     echo        Fix: run tools\make_cert.ps1, set EP4MP_PFX to a real code-signing certificate,
-    echo        or make sure signtool.exe (Windows SDK) is installed.
+    echo        or make sure signtool.exe from the Windows SDK is installed.
 )
 copy /y bin\EP4MP_KeyGen.exe dist\EP4MP_KeyGen.exe >nul
 echo [DONE] bin\EP4MP.exe + bin\EP4MP_KeyGen.exe generated (signed, CRC-protected)
