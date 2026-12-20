@@ -1,0 +1,40 @@
+# ---- Build outputs ----
+bin/
+dist/
+*.obj
+*.res
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# ---- Local signing / licensing artifacts ----
+*.pfx
+machinecode.txt
+license.key
+密钥记录.txt
+
+# ---- Test & debug outputs ----
+color_debug.txt
+dms_debug.txt
+csv_export_test.csv
+*_debug.txt
+py_compute_out.txt
+canvas_dump.png
+canvas_shape_dump.png
+sync_export_test_dir/
+
+# ---- Third-party NSIS toolchain (install NSIS separately) ----
+tools/nsis*
+*.zip
+*.tar
+*.tar.bz2
+*.tar.zst
+
+# ---- Editor / OS ----
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

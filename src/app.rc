@@ -1,0 +1,46 @@
+﻿// =====================================================================
+// app.rc —— 程序资源(图标 + 功能区按钮图标 + 版本信息)
+// 编译: rc.exe /fo app.res ..\src\app.rc  (工作目录为 bin\)
+// 本文件为 UTF-8 带 BOM(资源路径含中文文件名)
+// 版本信息可显著降低杀毒软件对无版本 exe 的启发式误报
+// =====================================================================
+#include <winver.h>
+
+1 ICON "..\\asset\\icon.ico"
+
+2001 RCDATA "..\\asset\\新建导线.png"
+2002 RCDATA "..\\asset\\打开工程.png"
+2003 RCDATA "..\\asset\\保存工程.png"
+2004 RCDATA "..\\asset\\平差计算.png"
+2005 RCDATA "..\\asset\\保存结果.png"
+2006 RCDATA "..\\asset\\保存csv.png"
+2007 RCDATA "..\\asset\\导出记录表.png"
+
+1 VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEFLAGSMASK   0x3fL
+FILEFLAGS       0x0L
+FILEOS          0x40004L
+FILETYPE        0x1L
+FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName",      "SurveyTools"
+            VALUE "FileDescription",  "EP4MP 附和导线近似平差"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "EP4MP"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 SurveyTools"
+            VALUE "OriginalFilename", "EP4MP.exe"
+            VALUE "ProductName",      "EP4MP"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

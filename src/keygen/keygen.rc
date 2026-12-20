@@ -1,0 +1,36 @@
+﻿// =====================================================================
+// keygen.rc —— 密钥生成器资源(图标 + 版本信息)
+// 编译: rc.exe /fo keygen.res ..\src\keygen\keygen.rc  (工作目录为 bin\)
+// =====================================================================
+#include <winver.h>
+
+1 ICON "..\\..\\asset\\icon.ico"
+
+1 VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEFLAGSMASK   0x3fL
+FILEFLAGS       0x0L
+FILEOS          0x40004L
+FILETYPE        0x1L
+FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName",      "SurveyTools"
+            VALUE "FileDescription",  "EP4MP 密钥生成器"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "EP4MP_KeyGen"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 SurveyTools"
+            VALUE "OriginalFilename", "EP4MP_KeyGen.exe"
+            VALUE "ProductName",      "EP4MP"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END
