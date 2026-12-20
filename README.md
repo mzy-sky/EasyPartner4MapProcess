@@ -6,7 +6,8 @@
 用于交互式录入导线数据, 并输出完整成果报告(txt 文件)与运行日志。
 
 > 本仓库为 EP4MP 的公开源码仓库, 仅包含源代码、图标资源与测试脚本;
-> 编译产物与安装包不纳入版本库, 可本地执行 `build.bat` 构建。
+> 编译产物与安装包不纳入版本库, 可本地执行 `build.bat` 构建;
+> 预编译安装包见 GitHub Releases。
 
 ## 目录结构
 
@@ -48,6 +49,7 @@ ctl_points_prc/
 ├── gui_test_full.ps1      图形界面全流程端到端测试(可选)
 ├── gui_test_canvas.ps1    测站图鼠标命中测试(可选)
 ├── 使用说明.txt            随安装包分发的使用说明(与本文档内容一致)
+├── LICENSE                MIT 许可证
 └── README.md
 ```
 
@@ -480,3 +482,8 @@ bin\EP4MP.exe --perfect 工程.ecppfm 输出.ecppfm  # 无界面迭代精算: �
 - 程序为 Unicode 版本, 所有界面与文件均为中文; txt/日志文件为 UTF-8(带 BOM)编码;
 - 若闭合差超限, 程序会给出"超限"结论但仍输出完整成果, 便于教学演示;
 - 高 DPI 显示器下程序自动采用物理像素渲染, 图形清晰。
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE) 开源, Copyright (c) 2026 MZY。
+
